@@ -1,25 +1,20 @@
-class PaymentService {
-  void pay(double amount) {}
+abstract class Eater {
+  void eat();
 }
 
-class CreditCardPayment extends PaymentService {
-  @override
-  void pay(double amount) {
-    print("Paid $amount using Credit Card.");
-  }
+abstract class Sleeper {
+  void sleep();
 }
 
-class PaypalPayment extends PaymentService {
+class Human implements Eater, Sleeper {
   @override
-  void pay(double amount) {
-    print("Paid $amount using PayPal.");
-  }
+  void eat() => print("Eating food...");
+  @override
+  void sleep() => print("Sleeping...");
 }
 
 void main() {
-  List<PaymentService> payments = [CreditCardPayment(), PaypalPayment()];
-
-  for (var service in payments) {
-    service.pay(100.0); // Same interface, different behavior
-  }
+  Human human = Human();
+  human.eat();
+  human.sleep();
 }
